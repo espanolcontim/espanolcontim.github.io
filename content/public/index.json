@@ -407,6 +407,27 @@
         "practice": "paid",
         "quiz": "free"
       }
+    },
+    {
+      "id": "a1-03",
+      "number": 17,
+      "level": "A1",
+      "planLesson": 3,
+      "title": "Время и дни недели",
+      "grammar": [
+        "время на часах — es la una, son las dos",
+        "минуты после часа с y и до следующего часа с menos",
+        "время события — a la una, a las dos",
+        "части дня — por la mañana и a las ocho de la mañana",
+        "дни недели — hoy es lunes, el lunes, los lunes"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=7qQHXETnPkc&list=PLdrDWzkcHAxE",
+      "parts": {
+        "summary": "free",
+        "notes": "paid",
+        "practice": "paid",
+        "quiz": "free"
+      }
     }
   ]
 }

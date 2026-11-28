@@ -1,0 +1,195 @@
+{
+  "id": "a1-03",
+  "summary": {
+    "phrases": [
+      {
+        "es": "¿Qué **hora** es ahora?",
+        "ru": "Сколько сейчас времени?",
+        "ipa": "ˈke ˈoɾa ˈes aˈoɾa"
+      },
+      {
+        "es": "Es la una **y cuarto**.",
+        "ru": "Сейчас четверть второго.",
+        "ipa": "ˈes la ˈuna i ˈkwaɾto"
+      },
+      {
+        "es": "Son las tres **y media**.",
+        "ru": "Сейчас половина четвёртого.",
+        "ipa": "ˈson las ˈtɾes i ˈmedja"
+      },
+      {
+        "es": "Son las seis **menos cuarto**.",
+        "ru": "Сейчас без четверти шесть.",
+        "ipa": "ˈson las ˈsejs ˈmenos ˈkwaɾto"
+      },
+      {
+        "es": "¿**A qué hora** abre el museo?",
+        "ru": "Во сколько открывается музей?",
+        "ipa": "a ˈke ˈoɾa ˈabɾe el muˈse.o"
+      },
+      {
+        "es": "Trabajo **por la mañana**.",
+        "ru": "Я работаю утром.",
+        "ipa": "tɾaˈbaxo poɾ la maˈɲana"
+      },
+      {
+        "es": "Son las ocho **de la mañana**.",
+        "ru": "Сейчас восемь утра.",
+        "ipa": "ˈson las ˈotʃo de la maˈɲana"
+      },
+      {
+        "es": "Trabajo **los lunes**.",
+        "ru": "Я работаю по понедельникам.",
+        "ipa": "tɾaˈbaxo los ˈlunes"
+      }
+    ],
+    "rule": "Который час? **Es la una / Son las…** Минуты прибавляем с **y**, вычитаем из следующего часа с **menos**. Во сколько? **A la una / a las…** «В понедельник» — **el lunes**, «по понедельникам» — **los lunes**.",
+    "mistake": {
+      "wrong": {
+        "es": "**Es** las tres y media."
+      },
+      "right": {
+        "es": "**Son** las tres y media."
+      }
+    },
+    "practice": [
+      "a1-03-s02",
+      "a1-03-s27",
+      "a1-03-s31"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "a1-03-s25.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s25"
+    },
+    {
+      "id": "a1-03-s26.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s26"
+    },
+    {
+      "id": "a1-03-s27.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s27"
+    },
+    {
+      "id": "a1-03-s30.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s30"
+    },
+    {
+      "id": "a1-03-s31.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s31"
+    },
+    {
+      "id": "a1-03-s32.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s32"
+    },
+    {
+      "id": "a1-03-s33.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s33"
+    },
+    {
+      "id": "a1-03-s34.translate",
+      "type": "translate",
+      "sentenceId": "a1-03-s34"
+    },
+    {
+      "id": "a1-03-s28.order",
+      "type": "order",
+      "sentenceId": "a1-03-s28"
+    },
+    {
+      "id": "a1-03-s29.order",
+      "type": "order",
+      "sentenceId": "a1-03-s29"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a1-03-s02",
+      "ru": "Сейчас ровно семь.",
+      "es": [
+        "Son las siete en punto."
+      ]
+    },
+    {
+      "id": "a1-03-s25",
+      "ru": "У меня всего десять минут.",
+      "es": [
+        "Solo tengo diez minutos."
+      ]
+    },
+    {
+      "id": "a1-03-s26",
+      "ru": "Я хочу позавтракать в полдень.",
+      "es": [
+        "Quiero desayunar a mediodía."
+      ]
+    },
+    {
+      "id": "a1-03-s27",
+      "ru": "Завтра утром я собираюсь позвонить.",
+      "es": [
+        "Mañana por la mañana voy a llamar.",
+        "Voy a llamar mañana por la mañana."
+      ]
+    },
+    {
+      "id": "a1-03-s28",
+      "ru": "Мне нравится гулять по воскресеньям.",
+      "es": [
+        "Me gusta pasear los domingos.",
+        "Los domingos me gusta pasear."
+      ]
+    },
+    {
+      "id": "a1-03-s29",
+      "ru": "Мне нужно быть дома в шесть.",
+      "es": [
+        "Tengo que estar en casa a las seis.",
+        "Necesito estar en casa a las seis."
+      ]
+    },
+    {
+      "id": "a1-03-s30",
+      "ru": "По средам я работаю дома, а по пятницам — в офисе.",
+      "es": [
+        "Los miércoles trabajo en casa y los viernes en la oficina."
+      ]
+    },
+    {
+      "id": "a1-03-s31",
+      "ru": "Мы можем посмотреть квартиру в субботу в три.",
+      "es": [
+        "Podemos visitar el piso el sábado a las tres."
+      ]
+    },
+    {
+      "id": "a1-03-s32",
+      "ru": "В будни я рано встаю, но по субботам люблю поспать.",
+      "es": [
+        "Entre semana madrugo, pero los sábados me gusta dormir."
+      ]
+    },
+    {
+      "id": "a1-03-s33",
+      "ru": "Почему ты ужинаешь поздно? — Потому что я заканчиваю в девять.",
+      "es": [
+        "¿Por qué cenas tarde? — Porque termino a las nueve."
+      ]
+    },
+    {
+      "id": "a1-03-s34",
+      "ru": "Когда ты собираешься позвонить? — В пятницу утром.",
+      "es": [
+        "¿Cuándo vas a llamar? — El viernes por la mañana."
+      ]
+    }
+  ]
+}
