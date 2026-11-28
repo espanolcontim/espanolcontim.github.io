@@ -61,7 +61,6 @@
 3. Закоммитить `content/public` и `content/ids.lock.json`, сделать push — сайт обновится сам.
 
 `content/private` — платные материалы — в git не попадают никогда.
-Чтобы подписчики могли скачать PDF допматериалов, укажите в `content/extra-pdfs.json` id урока и имя готового файла из `video-lessons/handouts/paid`. Импорт прикрепит PDF к платной части урока для `npm run content:upload`.
 
 ## Функция sync
 

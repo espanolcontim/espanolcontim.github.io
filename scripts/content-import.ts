@@ -20,7 +20,6 @@ import {
   ContentIndexSchema,
   LessonBodySchema,
   lessonId,
-  LessonIdSchema,
   mergeLessonBodies,
   missingSentences,
   practiceId,
@@ -32,7 +31,7 @@ import {
   type Part,
   type Videos,
 } from '@espanolcontim/content'
-import { z } from 'zod'
+import type { z } from 'zod'
 import { convertLesson, type ConvertedLesson } from './import/convert.ts'
 import { lessonIds, readLock, writeLock, type LessonIds } from './import/ids.ts'
 import { ExtraSourceSchema, LessonSourceSchema, type LessonSource } from './import/source.ts'
@@ -46,7 +45,6 @@ const PUBLIC = join(CONTENT, 'public')
 const PRIVATE = join(CONTENT, 'private')
 const LOCK = join(CONTENT, 'ids.lock.json')
 const VIDEOS = join(CONTENT, 'videos.json')
-const EXTRA_PDFS = join(CONTENT, 'extra-pdfs.json')
 
 const LESSON_FILE = /^lesson-(\d+)\.json$/
 const PRACTICE_FILE = /^practice-(\d+)\.json$/
@@ -284,12 +282,6 @@ for (const n of wantedPractices) {
 const videos: Videos | undefined = existsSync(VIDEOS)
   ? validate(VideosSchema, readJson(VIDEOS, errors), 'content/videos.json', errors)
   : undefined
-const extraPdfs = validate(
-  z.record(LessonIdSchema, z.string().regex(/^[^/\\]+\.pdf$/)),
-  readJson(EXTRA_PDFS, errors),
-  'content/extra-pdfs.json',
-  errors,
-)
 
 const lock = readLock(LOCK)
 const all = [...lessons.values()].sort((a, b) => a.number - b.number)
@@ -315,20 +307,6 @@ if (errors.length === 0) {
     })
     const access = lessonAccess(address, converted)
     const split = splitLesson(id, converted, access)
-    const filename = extraPdfs?.[id]
-    if (filename) {
-      if (!split.paid?.extras) {
-        errors.push(`${id}: PDF можно прикрепить только к платным допматериалам`)
-        continue
-      }
-      const path = join(SOURCE, 'handouts', 'paid', filename)
-      try {
-        split.paid.extras.pdf = { filename, base64: readFileSync(path).toString('base64') }
-      } catch (error) {
-        errors.push(`${id}: не удалось прочитать PDF ${path}: ${String(error)}`)
-        continue
-      }
-    }
 
     // Контракт: обе половины проходят схему сайта, ссылки на предложения целы.
     const free = validate(LessonBodySchema, split.free, `${id} (public)`, errors)
