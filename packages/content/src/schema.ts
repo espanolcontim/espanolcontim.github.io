@@ -236,6 +236,13 @@ export const PracticeSchema = z.array(PracticeGroupSchema).min(1)
 // --- дополнительные материалы ------------------------------------------------------
 
 export const ExtrasSchema = z.object({
+  /** PDF платных допматериалов, который выдаёт тот же API, что и остальной урок. */
+  pdf: z
+    .object({
+      filename: z.string().regex(/^[^/\\]+\.pdf$/),
+      base64: z.base64().startsWith('JVBERi0'),
+    })
+    .optional(),
   /** Живые выражения. */
   expressions: z.array(
     PhraseSchema.extend({
