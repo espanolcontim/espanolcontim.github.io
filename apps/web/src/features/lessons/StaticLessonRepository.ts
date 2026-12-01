@@ -21,7 +21,7 @@ export class StaticLessonRepository implements LessonRepository {
    */
   constructor(index: unknown, bodies: unknown[]) {
     this.lessons = ContentIndexSchema.parse(index).lessons.toSorted(
-      (a, b) => courseOrder(a) - courseOrder(b),
+      (a, b) => courseOrder(a) - courseOrder(b) || (a.part ?? 0) - (b.part ?? 0),
     )
     this.bodies = new Map(
       bodies.map((raw) => {

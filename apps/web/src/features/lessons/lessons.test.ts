@@ -18,6 +18,7 @@ import {
   neighbours,
   nextSection,
   planLabel,
+  publishedLessonCount,
   videoLink,
 } from './navigation.ts'
 import { StaticLessonRepository } from './StaticLessonRepository.ts'
@@ -75,6 +76,17 @@ describe('StaticLessonRepository', () => {
 
   it('битые данные ломают сборку, а не страницу', () => {
     expect(() => new StaticLessonRepository({ lessons: [{ id: 'урок' }] }, [])).toThrow(/"id"/)
+  })
+
+  it('показывает части по порядку, считает их одним уроком и ставит практику после обеих', async () => {
+    const first = { ...meta(4, 4), part: 1 }
+    const second = { ...first, part: 2, id: 'a0-04.2' }
+    const course = new StaticLessonRepository({ lessons: [practice, second, first] }, [])
+    const ordered = await course.list()
+    expect(ordered.map((lesson) => lesson.id)).toEqual(['a0-04', 'a0-04.2', 'a0-p1'])
+    expect(publishedLessonCount(ordered)).toBe(1)
+    expect(lessonName(first)).toBe('Урок 4.1')
+    expect(planLabel(second)).toBe('4.2/14')
   })
 })
 

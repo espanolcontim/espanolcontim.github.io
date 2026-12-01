@@ -1,5 +1,5 @@
 import type { Access, Extras, LessonMeta, Level } from '@espanolcontim/content'
-import type { LessonPage, LessonSection } from './navigation.ts'
+import { numberInLevel, type LessonPage, type LessonSection } from './navigation.ts'
 
 /** Подписи интерфейса для уроков. */
 
@@ -11,9 +11,13 @@ export const LEVEL_NAMES: Record<Level, string> = {
   B2: 'выше среднего',
 }
 
-/** «Урок 4», «Практика 1» — сквозной номер, как в видео. */
+/** «Урок 4», «Урок 4.1», «Практика 1». */
 export function lessonName(meta: LessonMeta): string {
-  return `${meta.repeats ? 'Практика' : 'Урок'} ${meta.number}`
+  return `${meta.repeats ? 'Практика' : 'Урок'} ${lessonDisplayNumber(meta)}`
+}
+
+export function lessonDisplayNumber(meta: LessonMeta): string {
+  return meta.part === undefined ? String(meta.number) : numberInLevel(meta)
 }
 
 /** Какие уроки повторяет практика: «уроки 1–4», «урок 5». */

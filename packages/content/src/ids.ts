@@ -16,7 +16,7 @@ export const SENTENCE_EXERCISES = ['translate', 'order', 'fix'] as const
 export type SentenceExercise = (typeof SENTENCE_EXERCISES)[number]
 
 const LEVEL = `(?:${LEVELS.map((level) => level.toLowerCase()).join('|')})`
-const LESSON = `${LEVEL}-(?:\\d{2}|p\\d+)`
+const LESSON = `${LEVEL}-(?:\\d{2}(?:\\.(?:[2-9]|[1-9]\\d+))?|p\\d+)`
 const SENTENCE = `${LESSON}-s\\d{2,}`
 
 export const LESSON_ID = new RegExp(`^${LESSON}$`)
@@ -27,9 +27,10 @@ export const EXERCISE_ID = new RegExp(
 
 const pad = (n: number): string => String(n).padStart(2, '0')
 
-/** Урок, он же адрес страницы: A0, урок 11 → «a0-11». */
-export function lessonId({ level, planLesson }: LessonAddress): string {
-  return `${level.toLowerCase()}-${pad(planLesson)}`
+/** Первая часть сохраняет основной адрес урока, вторая получает суффикс «.2». */
+export function lessonId({ level, planLesson, part = 1 }: LessonAddress): string {
+  const base = `${level.toLowerCase()}-${pad(planLesson)}`
+  return part === 1 ? base : `${base}.${part}`
 }
 
 /** Практический урок: A0, практика 1 → «a0-p1». */

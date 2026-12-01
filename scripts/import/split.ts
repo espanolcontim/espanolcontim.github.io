@@ -80,6 +80,7 @@ export function lessonMeta(
     number: lesson.number,
     level: lesson.level,
     planLesson: lesson.planLesson,
+    part: lesson.part,
     title: lesson.title,
     grammar: lesson.newGrammar ?? [],
     youtubeUrl,

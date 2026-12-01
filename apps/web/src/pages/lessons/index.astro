@@ -8,7 +8,12 @@ import {
   lessonName,
   repeatsLabel,
 } from '../../features/lessons/labels.ts'
-import { isPractice, lessonPath } from '../../features/lessons/navigation.ts'
+import {
+  isPractice,
+  lessonPath,
+  numberInLevel,
+  publishedLessonCount,
+} from '../../features/lessons/navigation.ts'
 import PaidNote from '../../features/lessons/PaidNote.astro'
 import LessonMark from '../../features/review/LessonMark.astro'
 
@@ -35,8 +40,7 @@ const levels = LEVELS.map((level) => ({
       </h2>
       {LEVEL_LESSONS[level] && (
         <p class="ru">
-          Вышло {lessons.filter((lesson) => !isPractice(lesson)).length} из {LEVEL_LESSONS[level]}{' '}
-          уроков
+          Вышло {publishedLessonCount(lessons)} из {LEVEL_LESSONS[level]} уроков
         </p>
       )}
       <ol class="lessons">
@@ -47,7 +51,7 @@ const levels = LEVELS.map((level) => ({
           return (
             <li>
               <a class="lesson" href={lessonPath(lesson.id)}>
-                <span class="n">{lesson.repeats ? '' : lesson.planLesson}</span>
+                <span class="n">{lesson.repeats ? '' : numberInLevel(lesson)}</span>
                 <span class="title">
                   {lesson.repeats && <span class="kind">Практика · </span>}
                   {lesson.title}

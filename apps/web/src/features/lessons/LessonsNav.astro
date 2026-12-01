@@ -2,7 +2,7 @@
 import { LEVEL_LESSONS, LEVELS } from '@espanolcontim/content'
 import { container } from '../../app/container.ts'
 import { LEVEL_NAMES } from './labels.ts'
-import { isPractice, lessonPath } from './navigation.ts'
+import { isPractice, lessonPath, numberInLevel, publishedLessonCount } from './navigation.ts'
 
 /**
  * Меню всех уроков по уровням. Уровни сворачиваются; открыты A0 и уровень
@@ -31,7 +31,7 @@ const levels = LEVELS.map((level) => ({
         <span class="level">{level}</span>
         <span class="name">{LEVEL_NAMES[level]}</span>
         <span class="count">
-          {lessons.filter((lesson) => !isPractice(lesson)).length}
+          {publishedLessonCount(lessons)}
           {planned && `/${planned}`}
         </span>
       </summary>
@@ -53,7 +53,7 @@ const levels = LEVELS.map((level) => ({
                   </>
                 ) : (
                   <>
-                    <span class="n">{lesson.planLesson}</span>
+                    <span class="n">{numberInLevel(lesson)}</span>
                     <span>{lesson.title}</span>
                   </>
                 )}

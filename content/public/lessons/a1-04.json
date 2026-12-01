@@ -1,0 +1,204 @@
+{
+  "id": "a1-04",
+  "summary": {
+    "phrases": [
+      {
+        "es": "**Hago** una pregunta.",
+        "ru": "Я задаю вопрос.",
+        "ipa": "ˈago ˈuna pɾeˈgunta"
+      },
+      {
+        "es": "Hoy **hago** la compra.",
+        "ru": "Сегодня я покупаю продукты.",
+        "ipa": "ˈoj ˈago la ˈkompɾa"
+      },
+      {
+        "es": "¿Qué **haces** hoy?",
+        "ru": "Что ты делаешь сегодня?",
+        "ipa": "ˈke ˈaθes ˈoj"
+      },
+      {
+        "es": "**Salgo** con amigos.",
+        "ru": "Иду гулять с друзьями.",
+        "ipa": "ˈsalgo kon aˈmigos"
+      },
+      {
+        "es": "Pongo la **llave** en la mesa.",
+        "ru": "Я кладу ключ на стол.",
+        "ipa": "ˈpongo la ˈjabe en la ˈmesa"
+      },
+      {
+        "es": "¿Traes el **móvil**?",
+        "ru": "Ты принесёшь мобильный телефон?",
+        "ipa": "ˈtɾa.es el ˈmobil"
+      },
+      {
+        "es": "Los martes **vengo** por la tarde.",
+        "ru": "По вторникам я прихожу после обеда.",
+        "ipa": "los ˈmaɾtes ˈbengo poɾ la ˈtaɾde"
+      },
+      {
+        "es": "¿**Vienes** a casa a las ocho?",
+        "ru": "Ты придёшь домой в восемь?",
+        "ipa": "ˈbjenes a ˈkasa a las ˈotʃo"
+      }
+    ],
+    "rule": "Для «я» запомните формы **hago, salgo, pongo, traigo, vengo**. У **venir** в **vienes, viene, vienen** появляется **ie**, а в **venimos, venís** остаётся **e**.",
+    "mistake": {
+      "wrong": {
+        "es": "**Vieno** los lunes."
+      },
+      "right": {
+        "es": "**Vengo** los lunes.",
+        "ru": "Я прихожу по понедельникам."
+      }
+    },
+    "practice": [
+      "a1-04-s19",
+      "a1-04-s22",
+      "a1-04-s25",
+      "a1-04-s29"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "a1-04-s18.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s18"
+    },
+    {
+      "id": "a1-04-s19.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s19"
+    },
+    {
+      "id": "a1-04-s20.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s20"
+    },
+    {
+      "id": "a1-04-s21.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s21"
+    },
+    {
+      "id": "a1-04-s22.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s22"
+    },
+    {
+      "id": "a1-04-s23.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s23"
+    },
+    {
+      "id": "a1-04-s24.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s24"
+    },
+    {
+      "id": "a1-04-s25.translate",
+      "type": "translate",
+      "sentenceId": "a1-04-s25"
+    },
+    {
+      "id": "a1-04-s26.order",
+      "type": "order",
+      "sentenceId": "a1-04-s26"
+    },
+    {
+      "id": "a1-04-s27.order",
+      "type": "order",
+      "sentenceId": "a1-04-s27"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a1-04-s18",
+      "ru": "У нас встреча в полдень.",
+      "es": [
+        "Tenemos una cita a mediodía."
+      ]
+    },
+    {
+      "id": "a1-04-s19",
+      "ru": "Я покупаю продукты по субботам.",
+      "es": [
+        "Hago la compra los sábados.",
+        "Los sábados hago la compra."
+      ]
+    },
+    {
+      "id": "a1-04-s20",
+      "ru": "Я хочу посмотреть квартиру в субботу.",
+      "es": [
+        "Quiero visitar el piso el sábado.",
+        "El sábado quiero visitar el piso."
+      ]
+    },
+    {
+      "id": "a1-04-s21",
+      "ru": "Мне нравится гулять по воскресеньям.",
+      "es": [
+        "Me gusta pasear los domingos.",
+        "Los domingos me gusta pasear."
+      ]
+    },
+    {
+      "id": "a1-04-s22",
+      "ru": "Мне нужно принести мобильный телефон.",
+      "es": [
+        "Tengo que traer el móvil.",
+        "Necesito traer el móvil."
+      ]
+    },
+    {
+      "id": "a1-04-s23",
+      "ru": "Завтра утром я собираюсь делать фотографии.",
+      "es": [
+        "Mañana por la mañana voy a hacer fotos.",
+        "Voy a hacer fotos mañana por la mañana."
+      ]
+    },
+    {
+      "id": "a1-04-s24",
+      "ru": "Мы можем позвонить в половине четвёртого.",
+      "es": [
+        "Podemos llamar a las tres y media.",
+        "Podemos llamar a las tres y treinta."
+      ]
+    },
+    {
+      "id": "a1-04-s25",
+      "ru": "Мы выходим из офиса в два.",
+      "es": [
+        "Salimos de la oficina a las dos.",
+        "A las dos salimos de la oficina."
+      ]
+    },
+    {
+      "id": "a1-04-s26",
+      "ru": "Ты принесёшь ключ завтра утром?",
+      "es": [
+        "¿Traes la llave mañana por la mañana?",
+        "¿Vas a traer la llave mañana por la mañana?"
+      ]
+    },
+    {
+      "id": "a1-04-s27",
+      "ru": "По пятницам я выхожу из дома рано.",
+      "es": [
+        "Los viernes salgo de casa temprano.",
+        "Salgo de casa temprano los viernes."
+      ]
+    },
+    {
+      "id": "a1-04-s29",
+      "ru": "Почему ты приходишь поздно? — Потому что я работаю.",
+      "es": [
+        "¿Por qué vienes tarde? — Porque trabajo.",
+        "¿Por qué llegas tarde? — Porque trabajo."
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ export interface LessonAddress {
   level: Level
   /** Номер урока внутри уровня, с 1. */
   planLesson: number
+  /** Номер части, если урок разделён. */
+  part?: number | undefined
 }
 
 /** Уроков в уровне по плану курса (video-lessons, docs/course-plan.md): «11/14». */

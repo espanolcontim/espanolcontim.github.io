@@ -1,4 +1,5 @@
 ---
+import { lessonDisplayNumber } from '../../../features/lessons/labels.ts'
 import LessonHeader from '../../../features/lessons/LessonHeader.astro'
 import LessonNext from '../../../features/lessons/LessonNext.astro'
 import { Locked } from '../../../features/lessons/Locked.tsx'
@@ -11,14 +12,15 @@ import Page from '../../../app/Page.astro'
 export const getStaticPaths = () => sectionStaticPaths('notes')
 
 const { meta, body, lessons, channel } = await loadLesson(Astro.params.id)
+const number = lessonDisplayNumber(meta)
 const inside = 'теория с транскрипцией, сводные таблицы, диалоги и новые слова'
 ---
 
 <Page
   currentLesson={meta.id}
   noindex={!body.notes}
-  title={`Конспект урока ${meta.number}. ${meta.title}`}
-  description={`Конспект урока ${meta.number} «${meta.title}»: правила, таблицы с транскрипцией, диалоги и новые слова.`}
+  title={`Конспект урока ${number}. ${meta.title}`}
+  description={`Конспект урока ${number} «${meta.title}»: правила, таблицы с транскрипцией, диалоги и новые слова.`}
 >
   <LessonHeader meta={meta} channel={channel} section="notes" />
   {body.notes ? (

@@ -111,6 +111,7 @@ export const LessonSourceSchema = z
     kind: z.literal('practice').optional(),
     afterLesson: z.number().int().positive().optional(),
     number: z.number().int().positive(),
+    part: z.number().int().positive().optional(),
     level: z.enum(LEVELS),
     planLesson: z.number().int().positive(),
     title: Text,
@@ -218,6 +219,7 @@ const ExtraBlock = z.discriminatedUnion('type', [
 
 export const ExtraSourceSchema = z.object({
   number: z.number().int().positive(),
+  part: z.number().int().positive().optional(),
   expressions: z.array(
     Phrase.extend({ ipa: Text, note: Text.optional(), example: Phrase.optional() }),
   ),

@@ -1,6 +1,6 @@
 ---
 import type { LessonMeta } from '@espanolcontim/content'
-import { lessonName, repeatsLabel, sectionNote, SECTIONS } from './labels.ts'
+import { lessonDisplayNumber, lessonName, repeatsLabel, sectionNote, SECTIONS } from './labels.ts'
 import {
   lessonPath,
   lessonSections,
@@ -55,7 +55,7 @@ const main: Card | undefined = step
 /** Это последний вышедший урок — а следующего шага нет. */
 const leadText = lead ?? (main ? undefined : 'Следующий урок ещё не вышел.')
 /** Главная карточка — не этот урок: остальные подписаны, чтобы не путать. */
-const othersTitle = step ? undefined : `Ещё в уроке ${meta.number}`
+const othersTitle = step ? undefined : `Ещё в уроке ${lessonDisplayNumber(meta)}`
 const pager = { previous, next: nextLesson ? undefined : next }
 ---
 

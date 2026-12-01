@@ -17,6 +17,17 @@ describe('id контента', () => {
     expect(lessonId({ level: 'A1', planLesson: 25 })).toBe('a1-25')
   })
 
+  it('первая часть сохраняет основной адрес, у второй свой адрес и id заданий', () => {
+    expect(lessonId({ level: 'A1', planLesson: 4, part: 1 })).toBe('a1-04')
+    const second = lessonId({ level: 'A1', planLesson: 4, part: 2 })
+    expect(second).toBe('a1-04.2')
+    expect(LESSON_ID.test(second)).toBe(true)
+    const sentence = sentenceId(second, 1)
+    expect(SENTENCE_ID.test(sentence)).toBe(true)
+    expect(sentenceLesson(sentence)).toBe(second)
+    expect(EXERCISE_ID.test(sentenceExerciseId(sentence, 'order'))).toBe(true)
+  })
+
   it('практика: уровень и «p» с номером практики в уровне, без ведущего нуля', () => {
     expect(practiceId({ level: 'A0', planLesson: 1 })).toBe('a0-p1')
     expect(practiceId({ level: 'A1', planLesson: 12 })).toBe('a1-p12')

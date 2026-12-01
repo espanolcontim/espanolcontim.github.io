@@ -19,6 +19,12 @@ export function isPractice(meta: LessonMeta): boolean {
   return meta.repeats !== undefined
 }
 
+/** Части одного урока считаются вместе. Вызывается для одного уровня. */
+export function publishedLessonCount(lessons: LessonMeta[]): number {
+  return new Set(lessons.filter((lesson) => !isPractice(lesson)).map((lesson) => lesson.planLesson))
+    .size
+}
+
 /** Место в курсе: урок — по сквозному номеру, практика — сразу после урока, который закрывает. */
 export function courseOrder(meta: LessonMeta): number {
   return meta.repeats ? meta.repeats.to + 0.5 : meta.number
@@ -48,10 +54,16 @@ export function neighbours(
   return { previous: lessons[i - 1], next: lessons[i + 1] }
 }
 
+/** «11» или «4.1» для разделённого урока. */
+export function numberInLevel(meta: LessonMeta): string {
+  return meta.part === undefined ? String(meta.planLesson) : `${meta.planLesson}.${meta.part}`
+}
+
 /** «11/14», как на обложке; если размер уровня неизвестен — просто номер. Не для практики. */
 export function planLabel(meta: LessonMeta): string {
   const total = LEVEL_LESSONS[meta.level]
-  return total ? `${meta.planLesson}/${total}` : String(meta.planLesson)
+  const number = numberInLevel(meta)
+  return total ? `${number}/${total}` : number
 }
 
 /** Ссылка на видео урока, а если её нет — на канал. */

@@ -300,6 +300,7 @@ export const LessonMetaSchema = z.object({
   level: LevelSchema,
   /** Номер в уровне: «11/14», как на обложке. У практики — номер практики в уровне. */
   planLesson: z.number().int().positive(),
+  part: z.number().int().positive().optional(),
   title: Text,
   grammar: z.array(Text),
   youtubeUrl: z.url().optional(),

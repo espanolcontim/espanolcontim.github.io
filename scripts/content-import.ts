@@ -2,11 +2,11 @@
  * Импорт контента из ../video-lessons (только чтение):
  *
  *   npm run content:import                все уроки и практики
- *   npm run content:import -- 1 8 11 p1   только эти: уроки — сквозными номерами, практики — pN
+ *   npm run content:import -- 1 8 18.1 p1   уроки — сквозными номерами, практики — pN
  *   npm run content:import -- --check     проверить и собрать, ничего не записывая
  *
  * Путь к источнику — CONTENT_SOURCE (по умолчанию ../video-lessons). Уроки —
- * lessons/lesson-NN.json, практические уроки — lessons/practice-NN.json.
+ * lessons/lesson-NN.json или lesson-NN.P.json, практики — lessons/practice-NN.json.
  *
  * Каждый запуск пересобирает content/public и content/private целиком: на
  * сайте ровно те уроки, что импортированы этим запуском. id предложений
@@ -46,8 +46,12 @@ const PRIVATE = join(CONTENT, 'private')
 const LOCK = join(CONTENT, 'ids.lock.json')
 const VIDEOS = join(CONTENT, 'videos.json')
 
-const LESSON_FILE = /^lesson-(\d+)\.json$/
+const LESSON_NUMBER = /^(\d+)(?:\.([1-9]\d*))?$/
+const LESSON_FILE = /^lesson-(\d+)(?:\.([1-9]\d*))?\.json$/
 const PRACTICE_FILE = /^practice-(\d+)\.json$/
+
+const numberWithPart = ({ number, part }: { number: number; part?: number | undefined }) =>
+  part === undefined ? String(number) : `${number}.${part}`
 
 const PART_LABELS: Record<Part, string> = {
   summary: 'выжимка',
@@ -93,28 +97,34 @@ function validate<T>(
   return undefined
 }
 
-/** lessons/ или extras/ источника: номер → файл, номер в файле сверяется с именем. */
-function readSource<T extends { number: number }>(
+/** lessons/ или extras/ источника: номер с частью → файл. */
+function readSource<T extends { number: number; part?: number | undefined }>(
   dir: 'lessons' | 'extras',
   schema: z.ZodType<T>,
   errors: string[],
   file = LESSON_FILE,
-): Map<number, T> {
-  const out = new Map<number, T>()
+): Map<string, T> {
+  const out = new Map<string, T>()
   const path = join(SOURCE, dir)
   if (!existsSync(path)) return out
   for (const name of readdirSync(path).sort()) {
-    const number = file.exec(name)?.[1]
-    if (!number) continue
+    const match = file.exec(name)
+    if (!match) continue
     const where = `${dir}/${name}`
     const raw = readJson(join(path, name), errors)
     const data = raw === undefined ? undefined : validate(schema, raw, where, errors)
     if (!data) continue
-    if (data.number !== Number(number)) {
-      errors.push(`${where}: number = ${data.number}, а имя файла обещает ${Number(number)}`)
+    const expected = Number(match[1]) + (match[2] ? `.${match[2]}` : '')
+    const key = numberWithPart(data)
+    if (key !== expected) {
+      errors.push(`${where}: в файле урок ${key}, а имя файла обещает ${expected}`)
       continue
     }
-    out.set(data.number, data)
+    if (out.has(key)) {
+      errors.push(`${where}: номер ${key} уже используется`)
+      continue
+    }
+    out.set(key, data)
   }
   return out
 }
@@ -182,13 +192,16 @@ function report(item: Imported): string {
 const args = process.argv.slice(2)
 const check = args.includes('--check')
 const tokens = args.filter((arg) => !arg.startsWith('--'))
-const wantedLessons = tokens.filter((arg) => /^\d+$/.test(arg)).map(Number)
+const wantedLessons = tokens.flatMap((arg) => {
+  const match = LESSON_NUMBER.exec(arg)
+  return match && Number(match[1]) > 0 ? [Number(match[1]) + (match[2] ? `.${match[2]}` : '')] : []
+})
 const wantedPractices = tokens.flatMap((arg) => /^p(\d+)$/.exec(arg)?.[1] ?? []).map(Number)
 if (
   tokens.length !== wantedLessons.length + wantedPractices.length ||
-  [...wantedLessons, ...wantedPractices].some((n) => n <= 0)
+  wantedPractices.some((n) => n <= 0)
 ) {
-  console.error('Использование: npm run content:import [-- <номера уроков> <pN>] [-- --check]')
+  console.error('Использование: npm run content:import -- [--check] [<N или N.P> <pN>]')
   process.exit(1)
 }
 if (!existsSync(SOURCE)) {
@@ -200,8 +213,9 @@ const errors: string[] = []
 const lessons = readSource('lessons', LessonSourceSchema, errors)
 const practices = readSource('lessons', LessonSourceSchema, errors, PRACTICE_FILE)
 const extras = readSource('extras', ExtraSourceSchema, errors)
-const fileName = (kind: 'lesson' | 'practice', n: number) =>
-  `lessons/${kind}-${String(n).padStart(2, '0')}.json`
+const fileName = (kind: 'lesson' | 'practice', n: string) =>
+  `lessons/${kind}-${n.padStart(2, '0')}.json`
+const findLesson = (number: string) => lessons.get(number) ?? lessons.get(`${number}.1`)
 for (const [n, lesson] of lessons) {
   if (lesson.kind === 'practice') errors.push(`${fileName('lesson', n)}: kind = practice у урока`)
 }
@@ -209,8 +223,7 @@ for (const [n, practice] of practices) {
   if (practice.kind !== 'practice') errors.push(`${fileName('practice', n)}: нет kind: practice`)
 }
 for (const n of extras.keys()) {
-  if (!lessons.has(n))
-    errors.push(`extras/lesson-${String(n).padStart(2, '0')}.json: нет урока ${n}`)
+  if (!findLesson(n)) errors.push(`extras/lesson-${n.padStart(2, '0')}.json: нет урока ${n}`)
 }
 
 /**
@@ -228,14 +241,15 @@ interface Entry {
 
 const lessonEntry = (lesson: LessonSource): Entry => ({
   id: lessonId(lesson),
-  name: `Урок ${lesson.number}`,
+  name: `Урок ${numberWithPart(lesson)}`,
   source: lesson,
   access: lesson,
 })
 
 function practiceEntry(practice: LessonSource): Entry | undefined {
-  const where = fileName('practice', practice.number)
-  const after = practice.afterLesson === undefined ? undefined : lessons.get(practice.afterLesson)
+  const where = fileName('practice', String(practice.number))
+  const after =
+    practice.afterLesson === undefined ? undefined : findLesson(String(practice.afterLesson))
   if (!after) {
     errors.push(`${where}: нет урока ${String(practice.afterLesson)}, после которого она стоит`)
     return undefined
@@ -265,7 +279,8 @@ const entries = [
 ].sort(
   (a, b) =>
     (a.repeats?.to ?? a.source.number) - (b.repeats?.to ?? b.source.number) ||
-    Number(a.repeats !== undefined) - Number(b.repeats !== undefined),
+    Number(a.repeats !== undefined) - Number(b.repeats !== undefined) ||
+    (a.source.part ?? 0) - (b.source.part ?? 0),
 )
 const nameById = new Map<string, string>()
 for (const entry of entries) {
@@ -273,10 +288,15 @@ for (const entry of entries) {
   if (other !== undefined) errors.push(`${other} и ${entry.name}: оба получают id ${entry.id}`)
   nameById.set(entry.id, entry.name)
 }
-for (const n of wantedLessons)
-  if (!lessons.has(n)) errors.push(`урока ${n} нет в ${SOURCE}/lessons`)
+const selectedLessons = new Set(
+  wantedLessons.map((n) => {
+    const lesson = findLesson(n)
+    if (!lesson) errors.push(`урока ${n} нет в ${SOURCE}/lessons`)
+    return lesson
+  }),
+)
 for (const n of wantedPractices) {
-  if (!practices.has(n)) errors.push(`практики ${n} нет в ${SOURCE}/lessons`)
+  if (!practices.has(String(n))) errors.push(`практики ${n} нет в ${SOURCE}/lessons`)
 }
 
 const videos: Videos | undefined = existsSync(VIDEOS)
@@ -284,14 +304,14 @@ const videos: Videos | undefined = existsSync(VIDEOS)
   : undefined
 
 const lock = readLock(LOCK)
-const all = [...lessons.values()].sort((a, b) => a.number - b.number)
+const all = entries.filter((entry) => !entry.repeats).map((entry) => entry.source)
 const selected =
   tokens.length === 0
     ? entries
     : entries.filter((entry) =>
         entry.repeats
           ? wantedPractices.includes(entry.source.number)
-          : wantedLessons.includes(entry.source.number),
+          : selectedLessons.has(entry.source),
       )
 const imported: Imported[] = []
 
@@ -301,7 +321,11 @@ if (errors.length === 0) {
     const converted = convertLesson({
       id,
       lesson,
-      extra: lesson.kind === 'practice' ? undefined : extras.get(lesson.number),
+      extra:
+        lesson.kind === 'practice'
+          ? undefined
+          : (extras.get(numberWithPart(lesson)) ??
+            (lesson.part === 1 ? extras.get(String(lesson.number)) : undefined)),
       ids,
       ipa: ipaLookup([lesson, ...all.filter((other) => other !== lesson)]),
     })

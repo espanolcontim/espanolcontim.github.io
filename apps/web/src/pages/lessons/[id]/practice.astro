@@ -1,4 +1,5 @@
 ---
+import { lessonDisplayNumber } from '../../../features/lessons/labels.ts'
 import LessonHeader from '../../../features/lessons/LessonHeader.astro'
 import LessonNext from '../../../features/lessons/LessonNext.astro'
 import { loadLesson, sectionStaticPaths } from '../../../features/lessons/page.ts'
@@ -9,6 +10,7 @@ import Page from '../../../app/Page.astro'
 export const getStaticPaths = () => sectionStaticPaths('practice')
 
 const { meta, body, lessons, channel } = await loadLesson(Astro.params.id)
+const number = lessonDisplayNumber(meta)
 const sets = buildPracticeSets(body)
 // Платной части нет в content/public: подписчику её загрузит тренажёр, остальным — плашка.
 const locked = {
@@ -19,8 +21,8 @@ const locked = {
 
 <Page
   currentLesson={meta.id}
-  title={`Упражнения к уроку ${meta.number}. ${meta.title}`}
-  description={`Упражнения к уроку ${meta.number} «${meta.title}»: перевод фраз на испанский с автопроверкой и проверка после урока.`}
+  title={`Упражнения к уроку ${number}. ${meta.title}`}
+  description={`Упражнения к уроку ${number} «${meta.title}»: перевод фраз на испанский с автопроверкой и проверка после урока.`}
 >
   <LessonHeader meta={meta} channel={channel} section="practice" />
   <Trainer client:load lessonId={meta.id} sets={sets} locked={locked} />
