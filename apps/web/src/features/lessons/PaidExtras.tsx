@@ -5,7 +5,7 @@ import { usePaidBody } from './usePaidBody.ts'
 
 /** Платные дополнительные материалы — React-остров: подписчику приходят из API, остальным — плашка. */
 export default function PaidExtras({ lessonId, inside }: { lessonId: string; inside: string }) {
-  const paid = usePaidBody(lessonId)
+  const paid = usePaidBody(lessonId, true, 'extras')
   if (paid.status === 'ready' && paid.body.extras) {
     return <ExtrasContent extras={paid.body.extras} />
   }
