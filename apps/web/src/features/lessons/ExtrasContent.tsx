@@ -4,6 +4,7 @@ import { IpaText } from '../../shared/ui/IpaText.tsx'
 import { MarkedText } from '../../shared/ui/MarkedText.tsx'
 import styles from './ExtrasContent.module.css'
 import { CULTURE_KINDS } from './labels.ts'
+import { LessonProse, TextWithSpanish } from './LessonProse.tsx'
 import { Dialogue } from './notes/Dialogue.tsx'
 
 /**
@@ -45,6 +46,7 @@ export function ExtrasContent({ extras }: { extras: Extras }) {
 
       <section className={styles.section} aria-labelledby="story">
         <h2 id="story">История: {story.title}</h2>
+        {story.intro && <LessonProse text={story.intro} />}
         <Dialogue lines={story.lines} />
         {story.glossary && story.glossary.length > 0 && (
           <p>
@@ -76,6 +78,7 @@ export function ExtrasContent({ extras }: { extras: Extras }) {
             </ol>
           </div>
         )}
+        {story.after && <LessonProse text={story.after} />}
       </section>
 
       {phrases.length > 0 && (
@@ -118,7 +121,9 @@ export function ExtrasContent({ extras }: { extras: Extras }) {
 
       <section className={styles.section} aria-labelledby="your-turn">
         <h2 id="your-turn">Ваш ход</h2>
-        <p>{yourTurn.task}</p>
+        <p>
+          <TextWithSpanish text={yourTurn.task} />
+        </p>
         {yourTurn.template && (
           <ul className="chips" aria-label="Начните так">
             {yourTurn.template.map((start, i) => (

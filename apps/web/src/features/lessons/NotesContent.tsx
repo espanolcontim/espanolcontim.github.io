@@ -1,4 +1,6 @@
 import type { Notes } from '@espanolcontim/content'
+import { Fragment } from 'react'
+import { LessonProse } from './LessonProse.tsx'
 import { Dialogue } from './notes/Dialogue.tsx'
 import { Grid } from './notes/Grid.tsx'
 import { NoteBlock } from './notes/NoteBlock.tsx'
@@ -6,7 +8,7 @@ import { WordList } from './notes/WordList.tsx'
 import styles from './NotesContent.module.css'
 
 /**
- * Конспект — как полный PDF: теория по разделам, сводные таблицы, диалоги,
+ * Конспект: теория по разделам с пояснениями, сводные таблицы, диалоги,
  * новые слова, итог. Сверху — оглавление. Бесплатный рисуется при сборке,
  * платный — в браузере (PaidNotes.tsx).
  */
@@ -57,7 +59,11 @@ export function NotesContent({ notes }: { notes: Notes }) {
           <section className={styles.section} aria-labelledby="dialogues">
             <h2 id="dialogues">Диалоги</h2>
             {dialogues.map((dialogue, i) => (
-              <Dialogue key={i} {...dialogue} />
+              <Fragment key={i}>
+                {dialogue.before && <LessonProse text={dialogue.before} />}
+                <Dialogue title={dialogue.title} lines={dialogue.lines} />
+                {dialogue.after && <LessonProse text={dialogue.after} />}
+              </Fragment>
             ))}
           </section>
         )}

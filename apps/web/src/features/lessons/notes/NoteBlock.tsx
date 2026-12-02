@@ -1,4 +1,5 @@
 import type { NoteBlock as NoteBlockData } from '@espanolcontim/content'
+import { LessonProse } from '../LessonProse.tsx'
 import { Compare } from './Compare.tsx'
 import { Conjugation } from './Conjugation.tsx'
 import { ConjugationCompare } from './ConjugationCompare.tsx'
@@ -10,6 +11,8 @@ import { WordList } from './WordList.tsx'
 /** Блок теории конспекта — по типу. */
 export function NoteBlock({ block }: { block: NoteBlockData }) {
   switch (block.type) {
+    case 'prose':
+      return <LessonProse text={block.text} />
     case 'words':
       return (
         <div>

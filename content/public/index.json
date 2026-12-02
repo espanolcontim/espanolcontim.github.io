@@ -448,6 +448,7 @@
         "summary": "free",
         "notes": "paid",
         "practice": "paid",
+        "extras": "paid",
         "quiz": "free"
       }
     }

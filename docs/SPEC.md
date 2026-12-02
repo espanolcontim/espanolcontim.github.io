@@ -195,6 +195,16 @@ Boosty: уровни «Практика» (290 ₽/мес) и «Поддержк
 
 Согласована с Тимуром 26.10.2026. Что лежит в `../video-lessons` и в каком формате — `docs/content-sources.md`.
 
+Пояснения к полным конспектам сайта хранятся в `content/notes/<id>.json`.
+В `sections` ключи — заголовок раздела и заголовок блока. Значением может быть один абзац или массив связанных абзацев, которые выводятся перед блоком.
+В `dialogues` у диалога по заголовку можно задать абзацы `before` и `after`.
+Испанские фразы внутри абзацев отмечаются `**…**` и выводятся курсивом с подчёркиванием и `lang="es"`.
+`content:import` проверяет заголовки и добавляет абзацы в конспект перед раскладкой по доступу.
+
+В `content/extras/<id>.json` можно задать абзац перед историей (`storyIntro`), разбор после вопросов к ней (`storyAfter`) и текст задания «Ваш ход» (`yourTurnTask`). Разбор принимает абзац или массив связанных абзацев. Импорт добавляет их в допматериалы с той же разметкой испанских фраз.
+Редакторские файлы для конспектов и допматериалов по подписке лежат в `content/private/notes/` и `content/private/extras/`. Импорт берёт их оттуда согласно правилам доступа. Папка `content/private/` исключена из git. Её подпапка `lessons/` содержит собранный контент для API.
+На страницах практики пояснения из конспекта выводятся рядом с памяткой, рассказом и диалогом.
+
 ```ts
 // packages/content/src/schema.ts — набросок
 const Level  = z.enum(['A0', 'A1', 'A2', 'B1', 'B2'])                 // как в video-lessons
@@ -249,10 +259,10 @@ const Summary = z.object({            // выжимка
   practice: z.array(SentenceId).min(3).max(5),
 })
 
-const Notes = z.object({              // конспект, как полный PDF
+const Notes = z.object({              // конспект на основе полного PDF с пояснениями
   sections: z.array(z.object({
     id: z.string(), title: z.string(), hint: z.string().optional(),
-    blocks: z.array(z.discriminatedUnion('type', [Words, Rule, Conjugation, ConjugationCompare, Compare])),
+    blocks: z.array(z.discriminatedUnion('type', [Words, Rule, Conjugation, ConjugationCompare, Compare, Passage, Prose])),
   })),
   tables: z.array(Grid),              // handoutTables
   dialogues: z.array(Dialogue),

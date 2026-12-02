@@ -1,0 +1,15 @@
+.prose {
+  max-inline-size: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.paragraphs {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.emphasis {
+  text-decoration: underline color-mix(in oklab, var(--accent) 68%, var(--bg)) 0.1em;
+  text-underline-offset: 0.1em;
+}

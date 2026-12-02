@@ -1,7 +1,8 @@
 ---
-import type { LessonBody, LessonMeta } from '@espanolcontim/content'
+import type { LessonBody, LessonMeta, NoteBlock } from '@espanolcontim/content'
 import { buildPracticeSets } from '../practice/sets.ts'
 import Trainer from '../practice/Trainer.tsx'
+import { LessonProse } from './LessonProse.tsx'
 import { Dialogue } from './notes/Dialogue.tsx'
 import { Passage } from './notes/Passage.tsx'
 import { WordList } from './notes/WordList.tsx'
@@ -22,14 +23,21 @@ const sets = buildPracticeSets(body, 'practice')
 // Платной части нет в content/public: подписчику её загрузит тренажёр, остальным — плашка.
 const locked = { phrases: meta.parts.practice === 'paid' && !body.practice, extras: false }
 const outcome = body.notes?.outcome
-const reminders =
-  body.notes?.sections.flatMap((section) =>
-    section.blocks.flatMap((block) => (block.type === 'words' ? [block] : [])),
-  ) ?? []
-const passages =
-  body.notes?.sections.flatMap((section) =>
-    section.blocks.flatMap((block) => (block.type === 'text' ? [block] : [])),
-  ) ?? []
+const sections = body.notes?.sections ?? []
+const precedingProse = (blocks: NoteBlock[], i: number) => {
+  const previous = blocks[i - 1]
+  return previous?.type === 'prose' ? previous.text : undefined
+}
+const reminders = sections.flatMap(({ blocks }) =>
+  blocks.flatMap((block, i) =>
+    block.type === 'words' ? [{ block, intro: precedingProse(blocks, i) }] : [],
+  ),
+)
+const passages = sections.flatMap(({ blocks }) =>
+  blocks.flatMap((block, i) =>
+    block.type === 'text' ? [{ block, intro: precedingProse(blocks, i) }] : [],
+  ),
+)
 const dialogues = body.notes?.dialogues ?? []
 ---
 
@@ -44,10 +52,11 @@ const dialogues = body.notes?.dialogues ?? []
   </section>
 )}
 
-{reminders.map((reminder, i) => (
+{reminders.map(({ block, intro }, i) => (
   <section class="reminder" aria-labelledby={`practice-reminder-${i + 1}`}>
-    <h2 id={`practice-reminder-${i + 1}`}>{reminder.title}</h2>
-    <WordList rows={reminder.rows} headers={reminder.headers} />
+    <h2 id={`practice-reminder-${i + 1}`}>{block.title}</h2>
+    {intro && <LessonProse text={intro} />}
+    <WordList rows={block.rows} headers={block.headers} />
   </section>
 ))}
 
@@ -61,11 +70,20 @@ const dialogues = body.notes?.dialogues ?? []
   <section class="reading" aria-labelledby="practice-reading">
     <h2 id="practice-reading">Рассказ и мини-диалог</h2>
     <p class="ru">Те же, что в видео. Прочитайте их вслух: все слова вы уже знаете.</p>
-    {passages.map((passage) => (
-      <Passage {...passage} />
+    {passages.map(({ block, intro }) => (
+      <>
+        {intro && <LessonProse text={intro} />}
+        <div class="card reading-passage">
+          <Passage {...block} />
+        </div>
+      </>
     ))}
     {dialogues.map((dialogue) => (
-      <Dialogue {...dialogue} />
+      <>
+        {dialogue.before && <LessonProse text={dialogue.before} />}
+        <Dialogue title={dialogue.title} lines={dialogue.lines} />
+        {dialogue.after && <LessonProse text={dialogue.after} />}
+      </>
     ))}
   </section>
 )}
@@ -109,6 +127,10 @@ const dialogues = body.notes?.dialogues ?? []
 
   .reading > .ru {
     margin-top: -0.625rem;
+  }
+
+  .reading-passage {
+    border-inline-start: 2px solid var(--accent);
   }
 
   /* Пока открыт набор, ничего лишнего: к списку возвращает кнопка тренажёра. */

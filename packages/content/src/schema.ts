@@ -20,6 +20,10 @@ export const MarkedSchema = Text.refine((value) => !hasUnclosedMark(value), {
   message: 'не закрыто выделение **',
 })
 
+/** Один абзац или несколько связанных абзацев. */
+export const ProseSchema = z.union([MarkedSchema, z.array(MarkedSchema).min(1)])
+export type Prose = z.infer<typeof ProseSchema>
+
 export const LevelSchema = z.enum(LEVELS)
 export const AccessSchema = z.enum(ACCESS_VALUES)
 export const PartSchema = z.enum(PARTS)
@@ -137,6 +141,8 @@ const CompareSideSchema = z.object({
 })
 
 export const NoteBlockSchema = z.discriminatedUnion('type', [
+  /** Пояснение к конспекту. Испанские фразы внутри отмечены **…**. */
+  z.object({ type: z.literal('prose'), text: ProseSchema }),
   /** Слова и фразы с транскрипцией; разрезанные на слайды таблицы склеены. */
   z.object({
     type: z.literal('words'),
@@ -200,6 +206,8 @@ export const DialogueSchema = z.object({
   title: Text,
   /** `speaker` — имя: Ana, Carlos. Цвет — по порядку появления. */
   lines: z.array(PhraseSchema.extend({ speaker: Text })).min(1),
+  before: MarkedSchema.optional(),
+  after: MarkedSchema.optional(),
 })
 
 export const VocabularyEntrySchema = z.object({
@@ -248,9 +256,11 @@ export const ExtrasSchema = z.object({
   exercises: z.array(z.object({ title: Text, items: z.array(ExerciseSchema).min(1) })),
   story: z.object({
     title: Text,
+    intro: MarkedSchema.optional(),
     lines: z.array(PhraseSchema.extend({ speaker: Text.optional() })).min(1),
     glossary: z.array(PhraseSchema).optional(),
     questions: z.array(z.object({ question: Text, answer: Text })),
+    after: ProseSchema.optional(),
   }),
   /** Фразы с характером. */
   phrases: z.array(PhraseSchema),
@@ -265,7 +275,7 @@ export const ExtrasSchema = z.object({
   }),
   /** «Ваш ход»: открытое задание, начала фраз и образец. */
   yourTurn: z.object({
-    task: Text,
+    task: MarkedSchema,
     template: z.array(Text).optional(),
     model: z.array(PhraseSchema).min(1),
   }),

@@ -33,6 +33,7 @@ import {
 } from '@espanolcontim/content'
 import type { z } from 'zod'
 import { convertLesson, type ConvertedLesson } from './import/convert.ts'
+import { addNoteProse, ExtraProseSchema, NoteProseSchema } from './import/editorial.ts'
 import { lessonIds, readLock, writeLock, type LessonIds } from './import/ids.ts'
 import { ExtraSourceSchema, LessonSourceSchema, type LessonSource } from './import/source.ts'
 import { lessonAccess, lessonMeta, splitLesson } from './import/split.ts'
@@ -97,6 +98,12 @@ function validate<T>(
   return undefined
 }
 
+function readProse<T>(file: string, schema: z.ZodType<T>, errors: string[]): T | undefined {
+  if (!existsSync(file)) return undefined
+  const raw = readJson(file, errors)
+  return raw === undefined ? undefined : validate(schema, raw, relative(ROOT, file), errors)
+}
+
 /** lessons/ или extras/ источника: номер с частью → файл. */
 function readSource<T extends { number: number; part?: number | undefined }>(
   dir: 'lessons' | 'extras',
@@ -115,7 +122,9 @@ function readSource<T extends { number: number; part?: number | undefined }>(
     const data = raw === undefined ? undefined : validate(schema, raw, where, errors)
     if (!data) continue
     const expected = Number(match[1]) + (match[2] ? `.${match[2]}` : '')
-    const key = numberWithPart(data)
+    // В допматериалах video-lessons часть может быть указана только в имени файла.
+    const part = data.part ?? (dir === 'extras' && match[2] ? Number(match[2]) : undefined)
+    const key = numberWithPart({ number: data.number, part })
     if (key !== expected) {
       errors.push(`${where}: в файле урок ${key}, а имя файла обещает ${expected}`)
       continue
@@ -330,6 +339,32 @@ if (errors.length === 0) {
       ipa: ipaLookup([lesson, ...all.filter((other) => other !== lesson)]),
     })
     const access = lessonAccess(address, converted)
+    const notesFile = join(access.notes === 'paid' ? PRIVATE : CONTENT, 'notes', `${id}.json`)
+    const noteProse = readProse(notesFile, NoteProseSchema, errors)
+    if (converted.parts.notes && noteProse) {
+      for (const error of addNoteProse(converted.parts.notes, noteProse)) {
+        errors.push(`${relative(ROOT, notesFile)}: ${error}`)
+      }
+    }
+    const extrasFile = join(access.extras === 'paid' ? PRIVATE : CONTENT, 'extras', `${id}.json`)
+    const extraProse = readProse(extrasFile, ExtraProseSchema, errors)
+    if (extraProse) {
+      const { extras } = converted.parts
+      if (!extras) {
+        errors.push(`${relative(ROOT, extrasFile)}: у урока нет допматериалов`)
+      } else {
+        if (extraProse.storyIntro || extraProse.storyAfter) {
+          extras.story = {
+            ...extras.story,
+            intro: extraProse.storyIntro,
+            after: extraProse.storyAfter,
+          }
+        }
+        if (extraProse.yourTurnTask) {
+          extras.yourTurn = { ...extras.yourTurn, task: extraProse.yourTurnTask }
+        }
+      }
+    }
     const split = splitLesson(id, converted, access)
 
     // Контракт: обе половины проходят схему сайта, ссылки на предложения целы.
