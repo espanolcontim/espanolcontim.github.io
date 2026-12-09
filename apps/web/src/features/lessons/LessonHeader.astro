@@ -1,6 +1,6 @@
 ---
 import type { LessonMeta } from '@espanolcontim/content'
-import { lessonName, repeatsLabel, SECTIONS } from './labels.ts'
+import { lessonName, repeatsInLevel, repeatsLabel, SECTIONS } from './labels.ts'
 import LessonTabs from './LessonTabs.astro'
 import { lessonPath, planLabel, videoLink, type LessonSection } from './navigation.ts'
 
@@ -11,13 +11,14 @@ import { lessonPath, planLabel, videoLink, type LessonSection } from './navigati
  */
 interface Props {
   meta: LessonMeta
+  lessons: LessonMeta[]
   channel: string
   /** Подраздел. Без него — шапка самого урока. */
   section?: LessonSection | undefined
 }
 
-const { meta, channel, section } = Astro.props
-const { repeats } = meta
+const { meta, lessons, channel, section } = Astro.props
+const repeats = repeatsInLevel(meta, lessons)
 const name = lessonName(meta)
 const videoLabel = repeats ? 'Смотреть практику на YouTube' : 'Смотреть урок на YouTube'
 ---

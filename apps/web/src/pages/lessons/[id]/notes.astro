@@ -22,7 +22,7 @@ const inside = 'теория с транскрипцией, сводные та�
   title={`Конспект урока ${number}. ${meta.title}`}
   description={`Конспект урока ${number} «${meta.title}»: правила, таблицы с транскрипцией, диалоги и новые слова.`}
 >
-  <LessonHeader meta={meta} channel={channel} section="notes" />
+  <LessonHeader meta={meta} lessons={lessons} channel={channel} section="notes" />
   {body.notes ? (
     <NotesContent notes={body.notes} />
   ) : (

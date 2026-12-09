@@ -451,6 +451,45 @@
         "extras": "paid",
         "quiz": "free"
       }
+    },
+    {
+      "id": "a1-04.2",
+      "number": 18,
+      "level": "A1",
+      "planLesson": 4,
+      "part": 2,
+      "title": "Что говоришь и что знаешь: decir, saber, conocer",
+      "grammar": [
+        "настоящее время decir: digo, dices, dice, dicen и decimos, decís",
+        "saber + инфинитив для навыка и saber с косвенным вопросом",
+        "conocer a + конкретный человек; conocer + место"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=2jshow7KpwA&list=PLdrDWzkcHAxE",
+      "parts": {
+        "summary": "free",
+        "notes": "paid",
+        "practice": "paid",
+        "extras": "paid",
+        "quiz": "free"
+      }
+    },
+    {
+      "id": "a1-p1",
+      "number": 5,
+      "level": "A1",
+      "planLesson": 1,
+      "title": "Сравниваем цены и договариваемся о встрече",
+      "grammar": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=NZxLiJFlcjY&list=PLdrDWzkcHAxE",
+      "parts": {
+        "notes": "paid",
+        "practice": "paid",
+        "quiz": "free"
+      },
+      "repeats": {
+        "from": 15,
+        "to": 18
+      }
     }
   ]
 }

@@ -6,6 +6,7 @@ import {
   ACCESS_NOTE,
   LEVEL_NAMES,
   lessonName,
+  repeatsInLevel,
   repeatsLabel,
 } from '../../features/lessons/labels.ts'
 import {
@@ -48,6 +49,7 @@ const levels = LEVELS.map((level) => ({
           // У практики нет конспекта — главное в ней упражнения.
           const access = isPractice(lesson) ? lesson.parts.practice : lesson.parts.notes
           const note = access && ACCESS_NOTE[access]
+          const repeats = repeatsInLevel(lesson, lessons)
           return (
             <li>
               <a class="lesson" href={lessonPath(lesson.id)}>
@@ -61,7 +63,7 @@ const levels = LEVELS.map((level) => ({
                   {note && <PaidNote note={note} />}
                 </span>
                 <span class="meta">
-                  {lesson.repeats ? repeatsLabel(lesson.repeats) : lessonName(lesson)}
+                  {repeats ? repeatsLabel(repeats) : lessonName(lesson)}
                 </span>
               </a>
             </li>

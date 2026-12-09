@@ -4,6 +4,7 @@ import {
   lessonName,
   patternKind,
   practiceNote,
+  repeatsInLevel,
   repeatsLabel,
   sectionLocked,
   sectionNote,
@@ -23,7 +24,7 @@ import {
 } from './navigation.ts'
 import { StaticLessonRepository } from './StaticLessonRepository.ts'
 
-const meta = (number: number, planLesson: number, level: 'A0' | 'B2' = 'A0'): LessonMeta => ({
+const meta = (number: number, planLesson: number, level: LessonMeta['level'] = 'A0'): LessonMeta => ({
   id: `${level.toLowerCase()}-${String(planLesson).padStart(2, '0')}`,
   number,
   level,
@@ -134,6 +135,19 @@ describe('практика', () => {
     expect(lessonName(meta(4, 4))).toBe('Урок 4')
     expect(repeatsLabel({ from: 1, to: 4 })).toBe('уроки 1–4')
     expect(repeatsLabel({ from: 5, to: 5 })).toBe('урок 5')
+  })
+
+  it('подписи практики A1 используют номера внутри уровня', () => {
+    const practiceA1: LessonMeta = {
+      ...practice,
+      id: 'a1-p1',
+      number: 5,
+      level: 'A1',
+      repeats: { from: 15, to: 18 },
+    }
+    const lessons = [meta(15, 1, 'A1'), { ...meta(18, 4, 'A1'), part: 2 }, practiceA1]
+    expect(lessonName(practiceA1)).toBe('Практика 1')
+    expect(repeatsInLevel(practiceA1, lessons)).toEqual({ from: 1, to: 4 })
   })
 })
 

@@ -17,7 +17,17 @@ export function lessonName(meta: LessonMeta): string {
 }
 
 export function lessonDisplayNumber(meta: LessonMeta): string {
-  return meta.part === undefined ? String(meta.number) : numberInLevel(meta)
+  return meta.repeats || meta.part !== undefined ? numberInLevel(meta) : String(meta.number)
+}
+
+/** Номера повторяемых уроков внутри уровня. В метаданных номера сквозные для сортировки. */
+export function repeatsInLevel(meta: LessonMeta, lessons: LessonMeta[]): LessonMeta['repeats'] {
+  const { repeats } = meta
+  if (!repeats) return undefined
+
+  const inLevel = (number: number) =>
+    lessons.find((lesson) => !lesson.repeats && lesson.number === number)?.planLesson ?? number
+  return { from: inLevel(repeats.from), to: inLevel(repeats.to) }
 }
 
 /** Какие уроки повторяет практика: «уроки 1–4», «урок 5». */

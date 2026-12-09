@@ -1,0 +1,189 @@
+{
+  "id": "a1-04.2",
+  "summary": {
+    "phrases": [
+      {
+        "es": "**Digo** «hola».",
+        "ru": "Я говорю «привет».",
+        "ipa": "ˈdigo ˈola"
+      },
+      {
+        "es": "**Siempre** digo la verdad.",
+        "ru": "Я всегда говорю правду.",
+        "ipa": "ˈsjempɾe ˈdigo la beɾˈdad"
+      },
+      {
+        "es": "¿Qué dice el **mensaje**?",
+        "ru": "Что сказано в сообщении?",
+        "ipa": "ˈke ˈdiθe el menˈsaxe"
+      },
+      {
+        "es": "**Sé** cocinar.",
+        "ru": "Я умею готовить.",
+        "ipa": "ˈse koθiˈnaɾ"
+      },
+      {
+        "es": "**No sé** dónde está.",
+        "ru": "Я не знаю, где это.",
+        "ipa": "no ˈse ˈdonde esˈta"
+      },
+      {
+        "es": "¿**Sabes** dónde está el piso?",
+        "ru": "Ты знаешь, где квартира?",
+        "ipa": "ˈsabes ˈdonde esˈta el ˈpiso"
+      },
+      {
+        "es": "**Conozco a** Ana.",
+        "ru": "Я знаком с Аной.",
+        "ipa": "koˈnoθko a ˈana"
+      },
+      {
+        "es": "**Conozco** el **barrio**.",
+        "ru": "Я знаю этот район.",
+        "ipa": "koˈnoθko el ˈbarjo"
+      }
+    ],
+    "rule": "Формы «я» — **digo, sé, conozco**. С **decir** передаём слова, с **saber** говорим о фактах и умениях (**sé** + инфинитив). С **conocer** ставим **a** перед конкретным человеком.",
+    "mistake": {
+      "wrong": {
+        "es": "Conozco Ana."
+      },
+      "right": {
+        "es": "Conozco **a** Ana.",
+        "ru": "Я знаком с Аной."
+      }
+    },
+    "practice": [
+      "a1-04.2-s21",
+      "a1-04.2-s23",
+      "a1-04.2-s24",
+      "a1-04.2-s26"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "a1-04.2-s18.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s18"
+    },
+    {
+      "id": "a1-04.2-s19.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s19"
+    },
+    {
+      "id": "a1-04.2-s20.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s20"
+    },
+    {
+      "id": "a1-04.2-s21.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s21"
+    },
+    {
+      "id": "a1-04.2-s22.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s22"
+    },
+    {
+      "id": "a1-04.2-s23.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s23"
+    },
+    {
+      "id": "a1-04.2-s24.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s24"
+    },
+    {
+      "id": "a1-04.2-s27.translate",
+      "type": "translate",
+      "sentenceId": "a1-04.2-s27"
+    },
+    {
+      "id": "a1-04.2-s25.order",
+      "type": "order",
+      "sentenceId": "a1-04.2-s25"
+    },
+    {
+      "id": "a1-04.2-s26.order",
+      "type": "order",
+      "sentenceId": "a1-04.2-s26"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a1-04.2-s18",
+      "ru": "Где музей?",
+      "es": [
+        "¿Dónde está el museo?"
+      ]
+    },
+    {
+      "id": "a1-04.2-s19",
+      "ru": "Район рядом.",
+      "es": [
+        "El barrio está cerca."
+      ]
+    },
+    {
+      "id": "a1-04.2-s20",
+      "ru": "Сколько стоят книги?",
+      "es": [
+        "¿Cuánto cuestan los libros?"
+      ]
+    },
+    {
+      "id": "a1-04.2-s21",
+      "ru": "Мне нужно сказать правду.",
+      "es": [
+        "Tengo que decir la verdad.",
+        "Necesito decir la verdad."
+      ]
+    },
+    {
+      "id": "a1-04.2-s22",
+      "ru": "Я знаю этот район. Мы живём рядом.",
+      "es": [
+        "Conozco el barrio. Vivimos cerca."
+      ]
+    },
+    {
+      "id": "a1-04.2-s23",
+      "ru": "Я говорю по-испански, но не знаю ответа.",
+      "es": [
+        "Hablo español, pero no sé la respuesta."
+      ]
+    },
+    {
+      "id": "a1-04.2-s24",
+      "ru": "У меня есть адрес, но я не знаю район.",
+      "es": [
+        "Tengo la dirección, pero no conozco el barrio."
+      ]
+    },
+    {
+      "id": "a1-04.2-s25",
+      "ru": "Я не знаю, во сколько встреча.",
+      "es": [
+        "No sé a qué hora es la cita."
+      ]
+    },
+    {
+      "id": "a1-04.2-s26",
+      "ru": "Я умею готовить, но не люблю это делать.",
+      "es": [
+        "Sé cocinar, pero no me gusta.",
+        "Sé cocinar, pero no me gusta cocinar."
+      ]
+    },
+    {
+      "id": "a1-04.2-s27",
+      "ru": "Который час? — Сейчас половина первого.",
+      "es": [
+        "¿Qué hora es? — Son las doce y media."
+      ]
+    }
+  ]
+}

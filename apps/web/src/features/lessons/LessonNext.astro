@@ -1,6 +1,6 @@
 ---
 import type { LessonMeta } from '@espanolcontim/content'
-import { lessonDisplayNumber, lessonName, repeatsLabel, sectionNote, SECTIONS } from './labels.ts'
+import { lessonDisplayNumber, lessonName, repeatsInLevel, repeatsLabel, sectionNote, SECTIONS } from './labels.ts'
 import {
   lessonPath,
   lessonSections,
@@ -29,6 +29,7 @@ const { previous, next } = neighbours(lessons, meta.id)
 const step = nextSection(meta, current)
 /** Подразделы пройдены — следующий шаг — следующий урок, и в паре соседних его уже нет. */
 const nextLesson = step ? undefined : next
+const repeats = nextLesson && repeatsInLevel(nextLesson, lessons)
 const others = lessonSections(meta).filter((section) => section !== current && section !== step)
 interface Card {
   href: string
@@ -47,8 +48,8 @@ const main: Card | undefined = step
   ? sectionCard(step)
   : nextLesson && {
       href: lessonPath(nextLesson.id),
-      kicker: nextLesson.repeats
-        ? `Практика: повторяем ${repeatsLabel(nextLesson.repeats)}`
+      kicker: repeats
+        ? `Практика: повторяем ${repeatsLabel(repeats)}`
         : 'Следующий урок',
       title: `${lessonName(nextLesson)}. ${nextLesson.title}`,
     }

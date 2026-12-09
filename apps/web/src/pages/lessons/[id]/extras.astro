@@ -23,7 +23,7 @@ const inside =
   title={`Дополнительные материалы к уроку ${number}. ${meta.title}`}
   description={`Дополнительные материалы к уроку ${number} «${meta.title}»: живые выражения, мини-история и «Испания изнутри».`}
 >
-  <LessonHeader meta={meta} channel={channel} section="extras" />
+  <LessonHeader meta={meta} lessons={lessons} channel={channel} section="extras" />
   {body.extras ? (
     <ExtrasContent extras={body.extras} />
   ) : (

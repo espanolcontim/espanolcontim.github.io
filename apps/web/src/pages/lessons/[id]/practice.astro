@@ -24,7 +24,7 @@ const locked = {
   title={`Упражнения к уроку ${number}. ${meta.title}`}
   description={`Упражнения к уроку ${number} «${meta.title}»: перевод фраз на испанский с автопроверкой и проверка после урока.`}
 >
-  <LessonHeader meta={meta} channel={channel} section="practice" />
+  <LessonHeader meta={meta} lessons={lessons} channel={channel} section="practice" />
   <Trainer client:load lessonId={meta.id} sets={sets} locked={locked} />
   <div class="next">
     <LessonNext meta={meta} lessons={lessons} current="practice" />

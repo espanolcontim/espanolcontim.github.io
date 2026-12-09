@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
-import { usePaidBody } from '../lessons/usePaidBody.ts'
+import { usePaidBody, type PaidBody } from '../lessons/usePaidBody.ts'
 import styles from './practice.module.css'
 import { Session } from './Session.tsx'
 import { SetList, type Locked } from './SetList.tsx'
@@ -17,23 +17,31 @@ const hashId = () => location.hash.slice(1) || undefined
  * подписчику приходят из API и встают в тот же список. Пока набор открыт, у корня —
  * `data-set-open`: по нему страница прячет блок «Дальше».
  */
-export default function Trainer({
-  lessonId,
-  sets: freeSets,
-  locked,
-  place = 'lesson',
-}: {
+interface TrainerProps {
   lessonId: string
   /** Наборы из бесплатной половины урока. */
   sets: PracticeSet[]
   locked: Locked
   /** На странице практики — свои подписи и адрес возврата после входа. */
   place?: TrainerPlace
-}) {
+}
+
+export default function Trainer(props: TrainerProps) {
+  const { lessonId, locked } = props
+  const paid = usePaidBody(lessonId, locked.phrases || locked.extras)
+  return <TrainerContent {...props} paid={paid} />
+}
+
+export function TrainerContent({
+  lessonId,
+  sets: freeSets,
+  locked,
+  place = 'lesson',
+  paid,
+}: TrainerProps & { paid: PaidBody }) {
   const [openId, setOpenId] = useState<string>()
   const [returnTo, setReturnTo] = useState<string>()
   const root = useRef<HTMLDivElement>(null)
-  const paid = usePaidBody(lessonId, locked.phrases || locked.extras)
   const sets = useMemo(
     () =>
       paid.status === 'ready' ? mergeSets(freeSets, buildPracticeSets(paid.body, place)) : freeSets,

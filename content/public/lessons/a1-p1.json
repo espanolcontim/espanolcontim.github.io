@@ -1,0 +1,135 @@
+{
+  "id": "a1-p1",
+  "quiz": [
+    {
+      "id": "a1-p1-s41.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s41"
+    },
+    {
+      "id": "a1-p1-s42.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s42"
+    },
+    {
+      "id": "a1-p1-s43.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s43"
+    },
+    {
+      "id": "a1-p1-s44.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s44"
+    },
+    {
+      "id": "a1-p1-s45.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s45"
+    },
+    {
+      "id": "a1-p1-s46.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s46"
+    },
+    {
+      "id": "a1-p1-s47.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s47"
+    },
+    {
+      "id": "a1-p1-s48.translate",
+      "type": "translate",
+      "sentenceId": "a1-p1-s48"
+    },
+    {
+      "id": "a1-p1-s49.order",
+      "type": "order",
+      "sentenceId": "a1-p1-s49"
+    },
+    {
+      "id": "a1-p1-s50.order",
+      "type": "order",
+      "sentenceId": "a1-p1-s50"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a1-p1-s41",
+      "ru": "Это 2004 год.",
+      "es": [
+        "Es el año dos mil cuatro."
+      ]
+    },
+    {
+      "id": "a1-p1-s42",
+      "ru": "Это 1996 год.",
+      "es": [
+        "Es el año mil novecientos noventa y seis."
+      ]
+    },
+    {
+      "id": "a1-p1-s43",
+      "ru": "600 12 05 39",
+      "hint": "номер телефона, по одной цифре",
+      "es": [
+        "Seis, cero, cero, uno, dos, cero, cinco, tres, nueve."
+      ]
+    },
+    {
+      "id": "a1-p1-s44",
+      "ru": "Сколько стоят книги? Они дороже журналов?",
+      "es": [
+        "¿Cuánto cuestan los libros? ¿Son más caros que las revistas?"
+      ]
+    },
+    {
+      "id": "a1-p1-s45",
+      "ru": "Вы приходите в семь утра?",
+      "hint": "вежливо, нескольким",
+      "es": [
+        "¿Vienen a las siete de la mañana?",
+        "¿Vienen ustedes a las siete de la mañana?"
+      ]
+    },
+    {
+      "id": "a1-p1-s46",
+      "ru": "Вы умеете готовить?",
+      "hint": "вежливо, одному человеку",
+      "es": [
+        "¿Sabe usted cocinar?",
+        "¿Sabe cocinar?"
+      ]
+    },
+    {
+      "id": "a1-p1-s47",
+      "ru": "Вы хотите книгу попроще?",
+      "hint": "вежливо, нескольким",
+      "es": [
+        "¿Quieren un libro más fácil?",
+        "¿Quieren ustedes un libro más fácil?"
+      ]
+    },
+    {
+      "id": "a1-p1-s48",
+      "ru": "Ваш дом больше нашего?",
+      "hint": "к нескольким друзьям",
+      "es": [
+        "¿Vuestra casa es más grande que nuestra casa?"
+      ]
+    },
+    {
+      "id": "a1-p1-s49",
+      "ru": "Они не знают, во сколько открывается библиотека.",
+      "es": [
+        "No saben a qué hora abre la biblioteca."
+      ]
+    },
+    {
+      "id": "a1-p1-s50",
+      "ru": "Не знаю номера телефона.",
+      "es": [
+        "No sé el número de teléfono."
+      ]
+    }
+  ]
+}
