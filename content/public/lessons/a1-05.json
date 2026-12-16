@@ -1,0 +1,228 @@
+{
+  "id": "a1-05",
+  "summary": {
+    "phrases": [
+      {
+        "es": "La clase **empieza** a las nueve.",
+        "ru": "Занятие начинается в девять.",
+        "ipa": "la ˈklase emˈpjeθa a las ˈnwebe"
+      },
+      {
+        "es": "Hoy **empezamos** temprano.",
+        "ru": "Сегодня мы начинаем рано.",
+        "ipa": "ˈoj empeˈθamos temˈpɾano"
+      },
+      {
+        "es": "¿**Entiendes** la frase?",
+        "ru": "Ты понимаешь эту фразу?",
+        "ipa": "enˈtjendes la ˈfɾase"
+      },
+      {
+        "es": "¿A qué hora **vuelves**?",
+        "ru": "Во сколько ты возвращаешься?",
+        "ipa": "a ˈke ˈoɾa ˈbwelbes"
+      },
+      {
+        "es": "**Volvemos** a mediodía.",
+        "ru": "Мы возвращаемся в полдень.",
+        "ipa": "bolˈbemos a medjoˈdi.a"
+      },
+      {
+        "es": "Pido la **cuenta**.",
+        "ru": "Я прошу счёт.",
+        "ipa": "ˈpido la ˈkwenta"
+      },
+      {
+        "es": "¿Puedes repetir más **despacio**?",
+        "ru": "Можешь повторить помедленнее?",
+        "ipa": "ˈpwedes repeˈtiɾ ˈmas desˈpaθjo"
+      },
+      {
+        "es": "**Juego** al **fútbol**.",
+        "ru": "Я играю в футбол.",
+        "ipa": "ˈxwego al ˈfutbol"
+      },
+      {
+        "es": "**Jugamos** los viernes.",
+        "ru": "Мы играем по пятницам.",
+        "ipa": "xuˈgamos los ˈbjeɾnes"
+      }
+    ],
+    "rule": "В настоящем времени у глаголов урока меняется гласная основы: **e → ie** (empiezo), **o → ue** (vuelvo), **e → i** (pido), **u → ue** (juego). С **nosotros** и **vosotros** гласная остаётся как в инфинитиве.",
+    "mistake": {
+      "wrong": {
+        "es": "**Empiezamos** a las ocho."
+      },
+      "right": {
+        "es": "**Empezamos** a las ocho.",
+        "ru": "Мы начинаем в восемь."
+      }
+    },
+    "practice": [
+      "a1-05-s03",
+      "a1-05-s11",
+      "a1-05-s18",
+      "a1-05-s36"
+    ]
+  },
+  "quiz": [
+    {
+      "id": "a1-05-s25.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s25"
+    },
+    {
+      "id": "a1-05-s26.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s26"
+    },
+    {
+      "id": "a1-05-s27.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s27"
+    },
+    {
+      "id": "a1-05-s28.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s28"
+    },
+    {
+      "id": "a1-05-s29.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s29"
+    },
+    {
+      "id": "a1-05-s30.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s30"
+    },
+    {
+      "id": "a1-05-s31.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s31"
+    },
+    {
+      "id": "a1-05-s32.translate",
+      "type": "translate",
+      "sentenceId": "a1-05-s32"
+    },
+    {
+      "id": "a1-05-s33.order",
+      "type": "order",
+      "sentenceId": "a1-05-s33"
+    },
+    {
+      "id": "a1-05-s34.order",
+      "type": "order",
+      "sentenceId": "a1-05-s34"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a1-05-s03",
+      "ru": "Мы начинаем поздно.",
+      "es": [
+        "Empezamos tarde."
+      ]
+    },
+    {
+      "id": "a1-05-s11",
+      "ru": "Мы возвращаемся завтра.",
+      "hint": "volver",
+      "es": [
+        "Volvemos mañana.",
+        "Mañana volvemos."
+      ]
+    },
+    {
+      "id": "a1-05-s18",
+      "ru": "Мы просим счёт.",
+      "es": [
+        "Pedimos la cuenta."
+      ]
+    },
+    {
+      "id": "a1-05-s25",
+      "ru": "У меня есть адрес.",
+      "es": [
+        "Tengo la dirección."
+      ]
+    },
+    {
+      "id": "a1-05-s26",
+      "ru": "В квартире два окна.",
+      "es": [
+        "El piso tiene dos ventanas.",
+        "Hay dos ventanas en el piso."
+      ]
+    },
+    {
+      "id": "a1-05-s27",
+      "ru": "Я живу в центре Мадрида.",
+      "es": [
+        "Vivo en el centro de Madrid."
+      ]
+    },
+    {
+      "id": "a1-05-s28",
+      "ru": "Мне нравится готовить по выходным.",
+      "es": [
+        "Me gusta cocinar los fines de semana.",
+        "Los fines de semana me gusta cocinar."
+      ]
+    },
+    {
+      "id": "a1-05-s29",
+      "ru": "Моя квартира меньше твоей.",
+      "es": [
+        "Mi piso es más pequeño que tu piso."
+      ]
+    },
+    {
+      "id": "a1-05-s30",
+      "ru": "Я не знаю, где мой телефон.",
+      "es": [
+        "No sé dónde está mi teléfono.",
+        "No sé dónde está mi móvil."
+      ]
+    },
+    {
+      "id": "a1-05-s31",
+      "ru": "Я хочу купить книгу, но она дорогая.",
+      "es": [
+        "Quiero comprar un libro, pero es caro.",
+        "Quiero comprar el libro, pero es caro."
+      ]
+    },
+    {
+      "id": "a1-05-s32",
+      "ru": "Завтра утром я собираюсь позвонить.",
+      "es": [
+        "Mañana por la mañana voy a llamar.",
+        "Voy a llamar mañana por la mañana."
+      ]
+    },
+    {
+      "id": "a1-05-s33",
+      "ru": "Мне нужно быть дома в шесть.",
+      "es": [
+        "Tengo que estar en casa a las seis.",
+        "Necesito estar en casa a las seis."
+      ]
+    },
+    {
+      "id": "a1-05-s34",
+      "ru": "Ты можешь повторить помедленнее?",
+      "es": [
+        "¿Puedes repetir más despacio?"
+      ]
+    },
+    {
+      "id": "a1-05-s36",
+      "ru": "Ты играешь в футбол? — Да, с друзьями.",
+      "es": [
+        "¿Juegas al fútbol? — Sí, con mis amigos."
+      ]
+    }
+  ]
+}

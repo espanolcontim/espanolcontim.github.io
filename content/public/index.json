@@ -490,6 +490,27 @@
         "from": 15,
         "to": 18
       }
+    },
+    {
+      "id": "a1-05",
+      "number": 19,
+      "level": "A1",
+      "planLesson": 5,
+      "title": "Глаголы с чередованием",
+      "grammar": [
+        "e → ie в empezar, pensar, preferir, entender",
+        "o → ue в volver, dormir, costar",
+        "e → i в pedir, repetir",
+        "u → ue в jugar",
+        "неизменная основа в формах nosotros и vosotros у глаголов урока"
+      ],
+      "parts": {
+        "summary": "free",
+        "notes": "paid",
+        "practice": "paid",
+        "extras": "paid",
+        "quiz": "free"
+      }
     }
   ]
 }
